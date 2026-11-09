@@ -8,11 +8,17 @@ using System.Data;
 
 public partial class ManageUsers : System.Web.UI.Page
 {
+    // the cities list, loaded once and used by every row
+    DataSet cities;
+
     protected void Page_Load(object sender, EventArgs e)
     {
-        UsersService us = new UsersService();
-        GridUsers.DataSource = us.GetAllUsers();
-        GridUsers.DataBind();
+        if (!IsPostBack)
+        {
+            UsersService us = new UsersService();
+            GridUsers.DataSource = us.GetAllUsers();
+            GridUsers.DataBind();
+        }
     }
 
     protected void GridUsers_RowEditing(object sender, GridViewEditEventArgs e)
@@ -44,9 +50,12 @@ public partial class ManageUsers : System.Web.UI.Page
             RadioButtonList rblGender = (RadioButtonList)e.Row.FindControl("rblGender");
             DropDownList ddlCity = (DropDownList)e.Row.FindControl("ddlCity");
 
-            // cities - same as the sign up page
-            UsersService us = new UsersService();
-            DataSet cities = us.GetAllCities();
+            // cities - same as the sign up page (loaded only once)
+            if (cities == null)
+            {
+                UsersService us = new UsersService();
+                cities = us.GetAllCities();
+            }
             ddlCity.DataSource = cities;
             ddlCity.DataTextField = "city";
             ddlCity.DataValueField = "id";
