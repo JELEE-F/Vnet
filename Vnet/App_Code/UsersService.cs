@@ -138,6 +138,31 @@ public class UsersService
         return dataset.Tables[0].Rows[0]["FirstName"].ToString();
     }
 
+    // used after login and sign up: get the ID (the key) of the user with this identification
+    public int GetUserId(string identification)
+    {
+        DataSet dataset = new DataSet();
+        try
+        {
+            myConnection.Open();
+            string sSql = "SELECT ID FROM Users WHERE Identification = '" + identification + "';";
+            OleDbCommand myCmd = new OleDbCommand(sSql, myConnection);
+            OleDbDataAdapter adapter = new OleDbDataAdapter();
+            adapter.SelectCommand = myCmd;
+            adapter.Fill(dataset, "Users");
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            myConnection.Close();
+        }
+
+        return (int)dataset.Tables[0].Rows[0]["ID"];
+    }
+
     public DataSet GetAllUsers()
     {
         DataSet data = new DataSet();

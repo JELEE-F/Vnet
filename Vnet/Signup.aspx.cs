@@ -44,12 +44,12 @@ public partial class Signup : System.Web.UI.Page
         bool isValid = true;
 
         // server side checks - a message under each field
-        
+
         if (firstName.Length < 2)
         {
             lblFirstNameError.Text = "First name must contain at least 2 characters.";
             isValid = false;
-        }   
+        }
         if (password == "")
         {
             lblPasswordError.Text = "Please enter a password.";
@@ -172,7 +172,7 @@ public partial class Signup : System.Web.UI.Page
             User u1 = new User(firstName, lastName, id, phone, gender, password, points, cityId);
             u1.insertIntoDB();
             Session["userName"] = firstName;
-            Session["loggedIn"] = true;
+            Session["userId"] = us.GetUserId(id);
 
             Response.Redirect("Home.aspx");
         }

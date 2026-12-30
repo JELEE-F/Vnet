@@ -21,6 +21,7 @@
                 <a href="Login.aspx" id="linkLogin" runat="server">Log In</a>
                 <a href="SignUp.aspx" id="linkRegister" runat="server">Sign Up</a>
                 <a href="ManageUsers.aspx" id="linkManageUsers" runat="server">Manage Users</a>
+                <a href="CreateVolunteer.aspx" id="linkCreateVolunteer" runat="server">Create Volunteering</a>
             </div>
         </div>
         <form id="form1" runat="server">

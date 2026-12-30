@@ -9,7 +9,7 @@ public partial class Home : System.Web.UI.Page
 {
     protected void Page_Load(object sender, EventArgs e)
     {
-        if (Session["userName"] != null && (bool)Session["loggedIn"] == true)
+        if (Session["userId"] != null)
         {
             divHomeLinks.Visible = false;
         }

@@ -21,7 +21,7 @@ public partial class Login : System.Web.UI.Page
         if (us.IsExist(id, password))
         {
             Session["userName"] = us.GetFirstName(id);
-            Session["loggedIn"] = true;
+            Session["userId"] = us.GetUserId(id);
             Response.Redirect("Home.aspx");
         }
         else

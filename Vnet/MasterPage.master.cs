@@ -9,7 +9,7 @@ public partial class MasterPage : System.Web.UI.MasterPage
 {
     protected void Page_Load(object sender, EventArgs e)
     {
-        if (Session["userName"] != null && (bool)Session["loggedIn"] == true)
+        if (Session["userId"] != null)
         {
             lblWelcome.Text = "Welcome, " + Session["userName"].ToString() + "   ";
             divWelcomeNLogOut.Visible = true;
@@ -19,6 +19,7 @@ public partial class MasterPage : System.Web.UI.MasterPage
         else
         {
             divWelcomeNLogOut.Visible = false;
+            linkCreateVolunteer.Visible = false;
         }
     }
 }
