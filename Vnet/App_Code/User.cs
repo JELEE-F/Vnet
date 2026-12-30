@@ -19,7 +19,7 @@ public class User
 
     public User()
     {
-        
+
         this.firstName = "";
         this.lastName = "";
         this.identification = "";
@@ -48,5 +48,13 @@ public class User
         //insert current user data into users table
         UsersService us = new UsersService();
         us.insertIntoDB(this.firstName, this.lastName, this.identification, this.phoneNumber, this.gender, this.password, this.points, this.cityId);
+    }
+
+    public void updateDB()
+    {
+        //connect to DB
+        //update the user with this identification in the users table (the identification itself is never changed)
+        UsersService us = new UsersService();
+        us.updateDB(this.firstName, this.lastName, this.identification, this.phoneNumber, this.gender, this.password, this.points, this.cityId);
     }
 }

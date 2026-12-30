@@ -40,6 +40,29 @@ public class UsersService
         }
     }
 
+    // used by the manage users page: update the user with this id (the id itself is not changed)
+    public void updateDB(string firstName, string lastName, string identification, string phoneNumber, bool gender, string password, int points, int cityId)
+    {
+        try
+        {
+            myConnection.Open();
+            string sSql = "UPDATE Users SET FirstName = '" + firstName + "', LastName = '" + lastName + "', PhoneNumber = '" + phoneNumber + "', Gender = " +
+                          (gender ? "True" : "False") + ", [Password] = '" + password + "', Points = " + points + ", CityId = " + cityId +
+                          " WHERE Identification = '" + identification + "';";
+
+            OleDbCommand myCmd = new OleDbCommand(sSql, myConnection);
+            myCmd.ExecuteNonQuery();
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            myConnection.Close();
+        }
+    }
+
     // used by the login page: does a user with this id AND password exist?
     public bool IsExist(string identification, string password)
     {
@@ -122,6 +145,47 @@ public class UsersService
         {
             myConnection.Open();
             string sSql = "SELECT FirstName, Points, CityId, LastName, Password, Identification, PhoneNumber, Gender FROM Users;";
+            OleDbCommand myCmd = new OleDbCommand(sSql, myConnection);
+            OleDbDataAdapter adapter = new OleDbDataAdapter();
+            adapter.SelectCommand = myCmd;
+            adapter.Fill(data);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            myConnection.Close();
+        }
+        return data;
+    }
+
+    // used by the manage users page: the users that match the filters, an empty filter is ignored (all empty = all users)
+    public DataSet GetFilteredUsers(string identification, string points, string cityId)
+    {
+        DataSet data = new DataSet();
+        try
+        {
+            myConnection.Open();
+            string sSql = "SELECT FirstName, Points, CityId, LastName, Password, Identification, PhoneNumber, Gender FROM Users WHERE 1=1";
+
+            if (!string.IsNullOrEmpty(identification))
+            {
+                sSql += " AND Identification LIKE '%" + identification + "%'";
+            }
+
+            if (!string.IsNullOrEmpty(points))
+            {
+                sSql += " AND Points = " + points;
+            }
+
+            if (!string.IsNullOrEmpty(cityId))
+            {
+                sSql += " AND CityId = " + cityId;
+            }
+
+            sSql += ";";
             OleDbCommand myCmd = new OleDbCommand(sSql, myConnection);
             OleDbDataAdapter adapter = new OleDbDataAdapter();
             adapter.SelectCommand = myCmd;

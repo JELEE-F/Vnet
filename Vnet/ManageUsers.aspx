@@ -4,7 +4,19 @@
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
 
-    <asp:GridView ID="GridUsers" runat="server" AutoGenerateColumns="False" DataKeyNames="Identification" OnRowCancelingEdit="GridUsers_RowCancelingEdit" OnRowEditing="GridUsers_RowEditing" OnRowUpdating="GridUsers_RowUpdating" OnRowDataBound="GridUsers_RowDataBound">
+    <asp:TextBox ID="txtIdFilter" runat="server" placeholder="Search by ID"></asp:TextBox>
+    <asp:TextBox ID="txtPointsFilter" runat="server" TextMode="Number" placeholder="Search by Points"></asp:TextBox>
+
+    <asp:DropDownList ID="ddlCityFilter" runat="server" AppendDataBoundItems="True">
+        <asp:ListItem Value="">All Cities</asp:ListItem>
+    </asp:DropDownList>
+
+    <asp:Button ID="btnFilter" runat="server" Text="Filter" OnClick="btnFilter_Click" />
+    <asp:Button ID="btnClear" runat="server" Text="Clear" OnClick="btnClear_Click" />
+    <br />
+    <br />
+
+    <asp:GridView ID="GridUsers" runat="server" AutoGenerateColumns="False" DataKeyNames="Identification" EmptyDataText="No users found" OnRowCancelingEdit="GridUsers_RowCancelingEdit" OnRowEditing="GridUsers_RowEditing" OnRowUpdating="GridUsers_RowUpdating" OnRowDataBound="GridUsers_RowDataBound">
     <Columns>
         <asp:BoundField DataField="FirstName" HeaderText="First Name" />
         <asp:BoundField DataField="LastName" HeaderText="Last Name" HtmlEncodeFormatString="False" />
@@ -31,4 +43,3 @@
 
 
 </asp:Content>
-
