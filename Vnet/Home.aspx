@@ -1,4 +1,4 @@
-﻿ <%@ Page Title="" Language="C#" MasterPageFile="~/MasterPage.master" AutoEventWireup="true" CodeFile="Home.aspx.cs" Inherits="Home" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MasterPage.master" AutoEventWireup="true" CodeFile="Home.aspx.cs" Inherits="Home" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" Runat="Server">
 </asp:Content>
@@ -9,6 +9,6 @@
             <div><a href="Login.aspx" id="homeLoginLink">Log In</a></div>
             <div><a href="SignUp.aspx" id="homeSignUpLink">Sign Up</a></div>
         </div>
+        <div><a href="Volunteering.aspx" id="homeVolunteeringLink">Volunteering</a></div>
     </div>
 </asp:Content>
-

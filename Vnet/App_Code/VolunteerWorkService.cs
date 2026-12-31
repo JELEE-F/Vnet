@@ -67,4 +67,65 @@ public class VolunteerWorkService
         }
         return data;
     }
+
+    // used by the volunteering page: volunteer works that match the filters
+    // an empty filter is ignored (all empty = all works)
+    // by default only active works are shown, includeInactive = true shows inactive too
+    // hideTraining = true hides works that require training (default shows all)
+    // the type name is joined in so the DataList can show it instead of the type id
+    public DataSet GetFilteredVolunteerWorks(string title, string minAge, string rating, bool hideTraining, bool includeInactive)
+    {
+        DataSet data = new DataSet();
+        try
+        {
+            myConnection.Open();
+            string sSql = "SELECT Volunteer.ID, Volunteer.Title, Volunteer.[Description], Volunteer.MinAge, Volunteer.RequiresTraining, Volunteer.[Active], Volunteer.Rating, Volunteer.Votes, Volunteer.[Image], Volunteer.AssociationNum, VolunteerType.[Type] AS TypeName " +
+                          "FROM Volunteer INNER JOIN VolunteerType ON Volunteer.[Type] = VolunteerType.ID " +
+                          "WHERE 1=1";
+
+            // default: only active works
+            if (!includeInactive)
+            {
+                sSql += " AND Volunteer.[Active] = True";
+            }
+
+            if (!string.IsNullOrEmpty(title))
+            {
+                sSql += " AND Volunteer.Title LIKE '%" + title + "%'";
+            }
+
+            // minimum age filter: the user enters their age, works they can join (min age <= entered)
+            if (!string.IsNullOrEmpty(minAge))
+            {
+                sSql += " AND Volunteer.MinAge <= " + minAge;
+            }
+
+            // rating filter: show works rated at least this value
+            if (!string.IsNullOrEmpty(rating))
+            {
+                sSql += " AND Volunteer.Rating >= " + rating;
+            }
+
+            // hide the works that require training
+            if (hideTraining)
+            {
+                sSql += " AND Volunteer.RequiresTraining = False";
+            }
+
+            sSql += ";";
+            OleDbCommand myCmd = new OleDbCommand(sSql, myConnection);
+            OleDbDataAdapter adapter = new OleDbDataAdapter();
+            adapter.SelectCommand = myCmd;
+            adapter.Fill(data);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            myConnection.Close();
+        }
+        return data;
+    }
 }
