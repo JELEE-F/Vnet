@@ -44,6 +44,35 @@ public class VolunteerWorkService
         }
     }
 
+    // used by the manage volunteering page: update an existing volunteer work (the id identifies it)
+    public void updateDB(int id, string title, string description, int type, int minAge, string associationNum, bool requiresTraining, bool active)
+    {
+        try
+        {
+            myConnection.Open();
+            // a ' inside the text would break the sql, writing it twice fixes that
+            title = title.Replace("'", "''");
+            description = description.Replace("'", "''");
+            associationNum = associationNum.Replace("'", "''");
+
+            string sSql = "UPDATE Volunteer SET Title = '" + title + "', [Description] = '" + description + "', [Type] = " + type +
+                          ", MinAge = " + minAge + ", AssociationNum = '" + associationNum + "', RequiresTraining = " + (requiresTraining ? "True" : "False") +
+                          ", [Active] = " + (active ? "True" : "False") +
+                          " WHERE ID = " + id + ";";
+
+            OleDbCommand myCmd = new OleDbCommand(sSql, myConnection);
+            myCmd.ExecuteNonQuery();
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            myConnection.Close();
+        }
+    }
+
     // used by the create volunteering page: all types for the dropdown list
     public DataSet GetAllTypes()
     {
@@ -113,6 +142,34 @@ public class VolunteerWorkService
             }
 
             sSql += ";";
+            OleDbCommand myCmd = new OleDbCommand(sSql, myConnection);
+            OleDbDataAdapter adapter = new OleDbDataAdapter();
+            adapter.SelectCommand = myCmd;
+            adapter.Fill(data);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            myConnection.Close();
+        }
+        return data;
+    }
+
+    // used by the manage volunteering page: only the works that this author created
+    // the type id and name are both selected (id to preselect the edit dropdown, name to show in the card)
+    public DataSet GetVolunteerWorksByAuthor(int authorId)
+    {
+        DataSet data = new DataSet();
+        try
+        {
+            myConnection.Open();
+            string sSql = "SELECT Volunteer.ID, Volunteer.Title, Volunteer.[Description], Volunteer.[Type], Volunteer.MinAge, Volunteer.AssociationNum, Volunteer.RequiresTraining, Volunteer.[Active], Volunteer.Rating, Volunteer.Votes, Volunteer.[Image], VolunteerType.[Type] AS TypeName " +
+                          "FROM Volunteer INNER JOIN VolunteerType ON Volunteer.[Type] = VolunteerType.ID " +
+                          "WHERE Volunteer.AuthorId = " + authorId + " " +
+                          "ORDER BY Volunteer.ID;";
             OleDbCommand myCmd = new OleDbCommand(sSql, myConnection);
             OleDbDataAdapter adapter = new OleDbDataAdapter();
             adapter.SelectCommand = myCmd;

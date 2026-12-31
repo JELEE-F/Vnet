@@ -20,6 +20,7 @@ public partial class MasterPage : System.Web.UI.MasterPage
         {
             divWelcomeNLogOut.Visible = false;
             linkCreateVolunteer.Visible = false;
+            linkMyVolunteering.Visible = false;
         }
     }
 }

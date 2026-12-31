@@ -23,6 +23,7 @@
                 <a href="ManageUsers.aspx" id="linkManageUsers" runat="server">Manage Users</a>
                 <a href="CreateVolunteer.aspx" id="linkCreateVolunteer" runat="server">Create Volunteering</a>
                 <a href="Volunteering.aspx" id="linkVolunteering">Volunteering</a>
+                <a href="MyVolunteering.aspx" id="linkMyVolunteering" runat="server">My Volunteering</a>
             </div>
         </div>
         <form id="form1" runat="server">
